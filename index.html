@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Fielder Deacon App — Serving together. Supporting one another.">
+  <title>Fielder Deacon App</title>
+  <style>
+    :root { --ink:#15191d; --muted:#66717a; --blue:#1685d8; --line:#e5e9ed; --soft:#f6f8fa; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; color:var(--ink); background:#fff;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    }
+    .wrap { width:min(100% - 36px, 900px); margin:0 auto; padding:46px 0 30px; }
+    header { text-align:center; }
+    h1 { margin:0; font-size:clamp(34px,6vw,48px); letter-spacing:-1.5px; line-height:1.08; }
+    .tagline { margin:13px 0 0; color:#4d5962; font-size:clamp(17px,2.5vw,21px); }
+    .hero { display:flex; align-items:center; justify-content:center; gap:clamp(28px,6vw,70px); margin:38px auto 42px; }
+    .phone-shot { width:min(310px,48%); max-height:610px; object-fit:contain; object-position:top; border-radius:34px; }
+    .download { width:min(390px,48%); }
+    h2 { margin:0 0 12px; font-size:27px; letter-spacing:-.5px; }
+    .description { margin:0 0 24px; color:var(--muted); line-height:1.65; font-size:16px; }
+    .store-link {
+      display:flex; align-items:center; justify-content:center; min-height:54px;
+      margin:12px 0; padding:13px 18px; border-radius:12px; background:#171a1d;
+      color:#fff; text-decoration:none; font-weight:700; font-size:15px;
+      transition:transform .15s ease, opacity .15s ease;
+    }
+    .store-link:hover { transform:translateY(-1px); opacity:.9; }
+    .store-link.pending { background:#edf1f4; color:#65717a; cursor:default; }
+    .availability { margin:15px 0 0; color:#818b92; font-size:12px; line-height:1.55; }
+    footer { border-top:1px solid var(--line); padding-top:19px; text-align:center; color:#8a949b; font-size:12px; }
+    @media (max-width:650px) {
+      .wrap { padding-top:36px; }
+      .hero { flex-direction:column; gap:25px; margin-top:30px; }
+      .phone-shot { width:min(270px,82%); max-height:520px; }
+      .download { width:100%; max-width:430px; text-align:center; }
+      .description { margin-bottom:20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Fielder Deacon App</h1>
+      <p class="tagline">Serving together. Supporting one another.</p>
+    </header>
+
+    <section class="hero" aria-label="App information and download links">
+      <img class="phone-shot" src="assets/deacon-service-sign-up.webp"
+           alt="Deacon Service Sign-Up app sign-in screen">
+      <div class="download">
+        <h2>Get the app</h2>
+        <p class="description">
+          Use the links below to install the Fielder Deacon App on your phone.
+          Choose the version for your device.
+        </p>
+        <a class="store-link pending" id="ios-link" href="#" aria-disabled="true">iPhone — access link coming soon</a>
+        <a class="store-link pending" id="android-link" href="#" aria-disabled="true">Android — access link coming soon</a>
+        <p class="availability" id="availability-note">
+          Access links will be added here when the iPhone and Android distribution links are ready.
+        </p>
+      </div>
+    </section>
+
+    <footer>Fielder Deacon App</footer>
+  </main>
+
+  <!-- Add the actual Apple and Google distribution URLs below.
+       For a church-only rollout, these may be TestFlight and Google Play
+       closed-testing links rather than public store listing URLs. -->
+  <script>
+    const distributionLinks = {
+      ios: "",
+      android: ""
+    };
+    function setLink(id, url, label) {
+      if (!url) return;
+      const link = document.getElementById(id);
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = label;
+      link.classList.remove("pending");
+      link.removeAttribute("aria-disabled");
+    }
+    setLink("ios-link", distributionLinks.ios, "Install for iPhone");
+    setLink("android-link", distributionLinks.android, "Install for Android");
+    if (distributionLinks.ios || distributionLinks.android) {
+      document.getElementById("availability-note").textContent =
+        "Choose the download link for your phone. Some church testing links may require an invitation or approval.";
+    }
+  </script>
+</body>
+</html>
